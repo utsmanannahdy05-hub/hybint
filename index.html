@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hybin Group — Portofolio Geng</title>
+  <meta name="description" content="Portofolio Hybin Group. Kumpul, ngobrol, ngopi." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F4EFE6',
+            maroon: '#6E0D12',
+            ink: '#161311',
+            coffee: {
+              100: '#E8DFD1', 300: '#C9B8A0', 500: '#966A45', 900: '#2A1F14'
+            }
+          },
+          fontFamily: {
+            poster: ['"Anton"', 'sans-serif'],
+            body: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F4EFE6; }
+
+    .line-clamp-2 {
+      display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    /* Efek poster */
+    .poster-card {
+      border: 2px solid #161311;
+      box-shadow: 6px 6px 0px #161311;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .poster-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px #6E0D12;
+    }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: all .6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* Hero slow zoom */
+    @keyframes slowZoom {
+      0% { transform: scale(1.03); }
+      100% { transform: scale(1.12); }
+    }
+    #hero-bg { animation: slowZoom 20s ease-in-out infinite alternate; }
+
+    /* Scrollbar gallery */
+    #gallery-track::-webkit-scrollbar { height: 8px; }
+    #gallery-track::-webkit-scrollbar-track { background: #E8DFD1; }
+    #gallery-track::-webkit-scrollbar-thumb { background: #6E0D12; }
+
+    /* ===== NAVBAR ===== */
+    .nav-link.active { color: #161311; }
+    .nav-link.active::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(110, 13, 18, 0.08);
+      border: 1px solid rgba(110, 13, 18, 0.25);
+      z-index: -1;
+    }
+    .nav-link.active span:first-child { color: #6E0D12; }
+
+    #navbar.scrolled #nav-row { height: 3.25rem; }
+    #navbar.scrolled { box-shadow: 0 4px 0 rgba(22, 19, 17, 0.08); }
+
+    /* Hamburger jadi X */
+    #nav-toggle.open .nav-bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    #nav-toggle.open .nav-bar:nth-child(2) { opacity: 0; }
+    #nav-toggle.open .nav-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  </style>
+</head>
+<body class="text-ink font-body antialiased">
+
+  <!-- LOADER -->
+  <div id="loader" class="fixed inset-0 bg-ink text-cream flex items-center justify-center z-50 transition-opacity duration-500">
+    <p class="font-poster text-4xl tracking-widest animate-pulse">LOADING...</p>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-40 bg-cream/95 backdrop-blur border-b-2 border-ink transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6">
+      <div id="nav-row" class="h-16 flex items-center justify-between gap-4 transition-all duration-300">
+
+        <!-- Brand -->
+        <a href="#hero" class="flex items-center gap-3 group shrink-0">
+          <span class="w-9 h-9 bg-maroon text-cream font-poster text-lg flex items-center justify-center border-2 border-ink group-hover:bg-ink transition">
+            H
+          </span>
+          <span class="flex flex-col leading-none">
+            <span id="nav-name" class="font-poster text-lg tracking-wider uppercase text-ink"></span>
+            <span class="text-[9px] uppercase tracking-[0.25em] text-ink/50">est. kapan aja</span>
+          </span>
+        </a>
+
+        <!-- Navigasi desktop -->
+        <div class="hidden md:flex items-center gap-1 relative" id="nav-links">
+          <a href="#about" data-section="about"
+             class="nav-link relative px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-ink/60 hover:text-ink transition flex items-center gap-1.5">
+            <span class="text-maroon/50 font-poster text-xs">01</span> About
+          </a>
+          <a href="#what" data-section="what"
+             class="nav-link relative px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-ink/60 hover:text-ink transition flex items-center gap-1.5">
+            <span class="text-maroon/50 font-poster text-xs">02</span> What We Do
+          </a>
+          <a href="#members" data-section="members"
+             class="nav-link relative px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-ink/60 hover:text-ink transition flex items-center gap-1.5">
+            <span class="text-maroon/50 font-poster text-xs">03</span> Members
+          </a>
+          <a href="#gallery" data-section="gallery"
+             class="nav-link relative px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-ink/60 hover:text-ink transition flex items-center gap-1.5">
+            <span class="text-maroon/50 font-poster text-xs">04</span> Gallery
+          </a>
+          <span id="nav-indicator" class="absolute bottom-0 h-[2px] bg-maroon transition-all duration-300 left-0 w-0"></span>
+        </div>
+
+        <!-- CTA desktop -->
+        <a href="#members"
+           class="hidden md:inline-block px-4 py-2 bg-maroon text-cream text-[10px] font-bold uppercase tracking-widest border-2 border-ink hover:bg-ink transition shrink-0">
+          Join Us
+        </a>
+
+        <!-- Hamburger mobile -->
+        <button id="nav-toggle" aria-label="Menu"
+                class="md:hidden w-10 h-10 border-2 border-ink flex flex-col items-center justify-center gap-1.5 bg-cream active:translate-x-[2px] active:translate-y-[2px] transition">
+          <span class="nav-bar block w-5 h-0.5 bg-ink transition-all duration-300"></span>
+          <span class="nav-bar block w-5 h-0.5 bg-ink transition-all duration-300"></span>
+          <span class="nav-bar block w-5 h-0.5 bg-ink transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="md:hidden hidden border-t-2 border-ink bg-cream">
+      <div class="px-6 py-4 flex flex-col gap-1">
+        <a href="#about" class="mobile-link flex items-center justify-between py-3 border-b border-ink/15 text-xs font-bold uppercase tracking-widest text-ink">
+          <span><span class="text-maroon font-poster mr-2">01.</span>About</span><span>↗</span>
+        </a>
+        <a href="#what" class="mobile-link flex items-center justify-between py-3 border-b border-ink/15 text-xs font-bold uppercase tracking-widest text-ink">
+          <span><span class="text-maroon font-poster mr-2">02.</span>What We Do</span><span>↗</span>
+        </a>
+        <a href="#members" class="mobile-link flex items-center justify-between py-3 border-b border-ink/15 text-xs font-bold uppercase tracking-widest text-ink">
+          <span><span class="text-maroon font-poster mr-2">03.</span>Members</span><span>↗</span>
+        </a>
+        <a href="#gallery" class="mobile-link flex items-center justify-between py-3 border-b border-ink/15 text-xs font-bold uppercase tracking-widest text-ink">
+          <span><span class="text-maroon font-poster mr-2">04.</span>Gallery</span><span>↗</span>
+        </a>
+        <a href="#members" class="mobile-link mt-3 text-center px-4 py-3 bg-maroon text-cream text-xs font-bold uppercase tracking-widest border-2 border-ink">
+          Join Us
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-6 pt-24 pb-24 space-y-16">
+
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-[80vh] flex flex-col justify-between overflow-hidden poster-card bg-cream">
+      <div id="hero-bg" class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-80"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-transparent"></div>
+
+      <div class="relative z-10 p-8 md:p-14">
+        <p class="text-xs uppercase tracking-[0.4em] text-cream/80 mb-4">Portfolio gAng · Est. Kapan aja</p>
+        <h1 class="font-poster font-black text-6xl md:text-8xl leading-none text-cream uppercase tracking-tight">
+          our PORT<br />FOLIO
+        </h1>
+        <p class="font-poster text-2xl md:text-3xl text-maroon bg-cream inline-block px-3 py-1 mt-4 uppercase">
+          <span id="hero-name"></span>
+        </p>
+      </div>
+
+      <div class="relative z-10 p-8 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-6 border-t-2 border-cream/30">
+        <p id="hero-tagline" class="text-cream text-sm md:text-base max-w-xl font-medium"></p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="#members" class="px-5 py-2.5 bg-maroon text-cream font-bold text-xs uppercase tracking-widest border-2 border-cream hover:bg-cream hover:text-maroon transition">see us / Lihat Anggota</a>
+          <a href="#gallery" class="px-5 py-2.5 bg-cream text-ink font-bold text-xs uppercase tracking-widest border-2 border-cream hover:bg-maroon hover:text-cream transition">Lihat Galeri</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="grid md:grid-cols-2 gap-6 reveal">
+      <div class="poster-card bg-cream p-8 flex flex-col justify-between">
+        <div>
+          <h2 class="font-poster text-6xl md:text-7xl leading-none text-maroon uppercase">ABOUT<br />US</h2>
+          <p id="about-desc" class="mt-6 text-sm md:text-base leading-relaxed text-ink/80"></p>
+        </div>
+        <p class="mt-8 text-xs font-bold uppercase tracking-widest text-maroon">We are a group of passionate individuals who love what we do.</p>
+      </div>
+
+      <div class="poster-card bg-ink text-cream p-8 flex flex-col justify-center">
+        <p class="text-xs uppercase tracking-widest text-cream/60 mb-4">// Menampilkan biodata anggota...</p>
+        <pre class="text-xs md:text-sm leading-relaxed overflow-x-auto font-mono text-cream/90"><code id="biodata-code"></code></pre>
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section id="what" class="reveal">
+      <h2 class="font-poster text-5xl md:text-6xl uppercase text-maroon mb-6">
+        WHAT WE DO <span class="text-ink">?</span>
+      </h2>
+      <div id="what-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="reveal">
+      <h2 class="font-poster text-5xl md:text-6xl uppercase text-maroon mb-6">
+        ACHIEVEMENTS<span class="text-ink">.</span>
+      </h2>
+      <div id="achievements-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- MEMBERS -->
+    <section id="members" class="reveal">
+      <div class="flex items-end justify-between mb-6 border-b-2 border-ink pb-3">
+        <h2 class="font-poster text-5xl md:text-6xl uppercase text-maroon">HOW MUCH<span class="text-ink">?</span></h2>
+        <span class="text-xs font-bold uppercase tracking-widest text-ink/60" id="member-count"></span>
+      </div>
+      <div id="members-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="reveal">
+      <div class="flex items-end justify-between mb-6 border-b-2 border-ink pb-3">
+        <h2 class="font-poster text-5xl md:text-6xl uppercase text-maroon">OUR GALLERY HIGHLIGHTS<span class="text-ink">.</span></h2>
+        <span class="text-xs font-bold uppercase tracking-widest text-ink/60">Geser / Scroll →</span>
+      </div>
+      <div id="gallery-track" class="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="poster-card bg-maroon text-cream p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="font-poster text-3xl md:text-5xl uppercase leading-none">
+        info sparing futsal |<br />with Hybin group.
+      </p>
+      <div class="text-center md:text-right text-xs uppercase tracking-widest text-cream/80">
+        <p>© <span id="year"></span> <span id="footer-name"></span></p>
+        <p class="mt-1">Dibuat sambil ngopi.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-4">
+    <div class="poster-card bg-cream max-w-lg w-full p-8 relative">
+      <button id="modal-close" class="absolute top-4 right-4 text-maroon hover:text-ink text-3xl leading-none font-bold">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
